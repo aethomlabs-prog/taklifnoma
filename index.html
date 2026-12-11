@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taklifnoma — Mirzaakbarov Axadjon oilasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SVG Noise Filter for Paper Texture -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="softNoise" />
+        <feComposite operator="in" in2="SourceGraphic" />
+      </filter>
+
+      <!-- Reusable Botanical Leaf & Flower Gradients -->
+      <linearGradient id="rose-cream" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFDF9" />
+        <stop offset="55%" stop-color="#F7EFE2" />
+        <stop offset="100%" stop-color="#E5D6BF" />
+      </linearGradient>
+      <linearGradient id="rose-center" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#EFE0C6" />
+        <stop offset="100%" stop-color="#D5B88E" />
+      </linearGradient>
+      <linearGradient id="hydrangea-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C4D4E3" />
+        <stop offset="55%" stop-color="#9BB3C9" />
+        <stop offset="100%" stop-color="#6F8CA6" />
+      </linearGradient>
+      <linearGradient id="hydrangea-light" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#DCE6F0" />
+        <stop offset="100%" stop-color="#A8BDD0" />
+      </linearGradient>
+      <linearGradient id="leaf-sage" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A6B7A5" />
+        <stop offset="100%" stop-color="#768A76" />
+      </linearGradient>
+      <linearGradient id="leaf-olive" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#B7C4B4" />
+        <stop offset="100%" stop-color="#879A85" />
+      </linearGradient>
+      <linearGradient id="ribbon-silk" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8AA3B9" />
+        <stop offset="35%" stop-color="#B9CBDA" />
+        <stop offset="65%" stop-color="#9EB4C8" />
+        <stop offset="100%" stop-color="#738CA3" />
+      </linearGradient>
+      <radialGradient id="wax-seal-grad" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#8BA4BA" />
+        <stop offset="55%" stop-color="#5B768E" />
+        <stop offset="100%" stop-color="#3E556B" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Ambient Floating Petals Layer -->
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
+  <main class="scene">
+    <!-- STAGE 1: ENVELOPE (MAKTUB) -->
+    <section id="envelope-stage" class="envelope-stage" aria-label="Taklifnoma maktubi">
+      <div class="envelope-hint-top">
+        <span class="hint-ornament">✦</span>
+        <span>Maxsus taklifnoma</span>
+        <span class="hint-ornament">✦</span>
+      </div>
+
+      <button
+        id="envelope-btn"
+        class="envelope-wrapper"
+        type="button"
+        aria-label="Taklifnomani ochish"
+      >
+        <!-- Envelope Back & Interior -->
+        <div class="envelope-back">
+          <div class="envelope-inner-card-peek">
+            <span>TAKLIFNOMA</span>
+          </div>
+        </div>
+
+        <!-- Envelope Bottom & Side Flaps -->
+        <div class="envelope-pocket"></div>
+        <div class="envelope-fold-left"></div>
+        <div class="envelope-fold-right"></div>
+
+        <!-- Top Flap (3D Rotating) -->
+        <div class="envelope-flap">
+          <div class="envelope-flap-inner"></div>
+        </div>
+
+        <!-- Twine & Baby's Breath Decoration -->
+        <div class="envelope-twine" aria-hidden="true">
+          <svg viewBox="0 0 360 240" class="twine-svg">
+            <path d="M0,122 Q180,136 360,122" fill="none" stroke="#C5B299" stroke-width="2.4" />
+            <path d="M180,0 Q174,120 180,240" fill="none" stroke="#C5B299" stroke-width="2.2" />
+            <!-- Small baby's breath sprig tucked behind seal -->
+            <g transform="translate(198, 92) rotate(22)">
+              <path d="M0,25 Q6,10 14,-8" stroke="#859784" stroke-width="1.4" fill="none" />
+              <path d="M4,12 Q-4,4 -10,-2" stroke="#859784" stroke-width="1.2" fill="none" />
+              <circle cx="14" cy="-8" r="3.5" fill="#FAF6EE" />
+              <circle cx="19" cy="-2" r="2.8" fill="#FFFDF9" />
+              <circle cx="-10" cy="-2" r="3.2" fill="#FAF6EE" />
+              <circle cx="4" cy="2" r="2.6" fill="#FFFDF9" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Doves & Ribbon Envelope Logo -->
+        <div class="wax-seal envelope-logo" aria-hidden="true">
+          <img src="doves-logo.png" alt="" class="envelope-logo-img" />
+        </div>
+
+        <span class="envelope-cta">Ochish uchun bosing</span>
+      </button>
+    </section>
+
+    <!-- STAGE 2: INVITATION CARD (3D FLIP) -->
+    <section id="card-stage" class="card-stage" aria-label="Nikoh to'yi taklifnomasi" hidden>
+      <div
+        id="card-flipper"
+        class="card-flipper"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        aria-label="Taklifnomaning orqa tomonini ko'rish uchun bosing"
+      >
+        <!-- FRONT FACE -->
+        <article class="invitation-card card-face card-front">
+          <!-- Subtle paper grain overlay -->
+          <div class="paper-texture" aria-hidden="true"></div>
+          <!-- Delicate Inner Border -->
+          <div class="card-inner-frame" aria-hidden="true"></div>
+
+          <!-- Flowing Dusty Blue Silk Ribbon (Left Edge) -->
+          <div class="silk-ribbon" aria-hidden="true">
+            <svg viewBox="0 0 120 420" preserveAspectRatio="none">
+              <path
+                d="M-10,0 C35,45 45,95 15,155 C-12,210 25,275 55,335 C75,375 85,400 105,425 L62,425 C42,395 30,365 12,325 C-18,260 -35,205 -12,145 C8,92 2,48 -18,12 Z"
+                fill="url(#ribbon-silk)"
+                opacity="0.88"
+              />
+              <path
+                d="M-5,0 C30,45 38,95 10,155 C-15,210 18,275 48,335"
+                fill="none"
+                stroke="#E6EEF5"
+                stroke-width="1.5"
+                opacity="0.55"
+              />
+            </svg>
+          </div>
+
+          <!-- Top-Left Watercolor Floral Bouquet -->
+          <div class="floral floral-top-left" aria-hidden="true">
+            <svg viewBox="0 0 260 250">
+              <g class="sway-slow">
+                <path d="M120,10 Q150,35 190,15" stroke="#7E917D" stroke-width="1.8" fill="none" />
+                <ellipse cx="145" cy="18" rx="14" ry="8" transform="rotate(-18 145 18)" fill="url(#leaf-sage)" />
+                <ellipse cx="170" cy="24" rx="12" ry="7" transform="rotate(15 170 24)" fill="url(#leaf-olive)" />
+                <ellipse cx="195" cy="14" rx="11" ry="6" transform="rotate(-12 195 14)" fill="url(#leaf-sage)" />
+
+                <path d="M25,120 Q35,165 18,215" stroke="#7E917D" stroke-width="1.8" fill="none" />
+                <ellipse cx="28" cy="150" rx="13" ry="7.5" transform="rotate(65 28 150)" fill="url(#leaf-olive)" />
+                <ellipse cx="16" cy="178" rx="12" ry="7" transform="rotate(105 16 178)" fill="url(#leaf-sage)" />
+                <ellipse cx="26" cy="202" rx="10" ry="6" transform="rotate(72 26 202)" fill="url(#leaf-olive)" />
+
+                <ellipse cx="95" cy="30" rx="18" ry="10" transform="rotate(-35 95 30)" fill="url(#leaf-sage)" />
+                <ellipse cx="32" cy="98" rx="17" ry="9" transform="rotate(28 32 98)" fill="url(#leaf-sage)" />
+              </g>
+
+              <g fill="#FCF9F2" stroke="#D8CEBC" stroke-width="0.6">
+                <path d="M85,55 Q115,40 140,48" stroke="#8C9D8B" stroke-width="1.2" fill="none" />
+                <circle cx="122" cy="40" r="4.2" />
+                <circle cx="138" cy="48" r="4.5" />
+                <circle cx="130" cy="34" r="3.4" />
+                <circle cx="148" cy="38" r="3.2" />
+                <circle cx="108" cy="48" r="3.6" />
+
+                <path d="M55,105 Q55,138 68,162" stroke="#8C9D8B" stroke-width="1.2" fill="none" />
+                <circle cx="58" cy="142" r="4" />
+                <circle cx="68" cy="160" r="3.8" />
+                <circle cx="48" cy="156" r="3.4" />
+              </g>
+
+              <g transform="translate(88, 92)">
+                <g fill="url(#hydrangea-blue)">
+                  <circle cx="0" cy="-14" r="10" />
+                  <circle cx="13" cy="-5" r="10" />
+                  <circle cx="9" cy="10" r="10" />
+                  <circle cx="-9" cy="10" r="10" />
+                  <circle cx="-13" cy="-5" r="10" />
+                </g>
+                <g fill="url(#hydrangea-light)" opacity="0.9">
+                  <circle cx="0" cy="0" r="8" />
+                  <circle cx="24" cy="4" r="8.5" />
+                  <circle cx="18" cy="19" r="8.5" />
+                  <circle cx="32" cy="15" r="7.5" />
+                </g>
+                <circle cx="0" cy="0" r="2.2" fill="#F2EAD8" />
+                <circle cx="24" cy="12" r="2" fill="#F2EAD8" />
+              </g>
+
+              <g transform="translate(36, 128) scale(0.82)">
+                <g fill="url(#hydrangea-blue)">
+                  <circle cx="0" cy="-12" r="10" />
+                  <circle cx="12" cy="-3" r="10" />
+                  <circle cx="7" cy="10" r="10" />
+                  <circle cx="-8" cy="10" r="10" />
+                  <circle cx="-12" cy="-3" r="10" />
+                </g>
+                <circle cx="0" cy="0" r="2.5" fill="#F2EAD8" />
+              </g>
+
+              <g transform="translate(55, 62)">
+                <circle cx="0" cy="0" r="34" fill="url(#rose-cream)" stroke="#E3D4BC" stroke-width="0.8" />
+                <path d="M-26,-10 C-18,-30 16,-32 26,-12 C32,2 22,26 2,28 C-20,28 -30,8 -26,-10 Z" fill="#FAF4E8" stroke="#E2D2B8" stroke-width="0.8" />
+                <path d="M-18,-6 C-12,-20 12,-22 18,-8 C22,4 14,18 0,18 C-14,18 -22,6 -18,-6 Z" fill="#F4E8D4" stroke="#DECBB0" stroke-width="0.8" />
+                <path d="M-10,-4 C-6,-12 8,-12 10,-3 C12,5 6,11 -1,10 C-9,10 -12,2 -10,-4 Z" fill="url(#rose-center)" />
+                <circle cx="0" cy="0" r="4" fill="#D5B88E" opacity="0.85" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bottom-Right Watercolor Floral Bouquet -->
+          <div class="floral floral-bottom-right" aria-hidden="true">
+            <svg viewBox="0 0 260 250">
+              <g class="sway-slow">
+                <path d="M140,240 Q110,215 70,235" stroke="#7E917D" stroke-width="1.8" fill="none" />
+                <ellipse cx="115" cy="232" rx="14" ry="8" transform="rotate(-18 115 232)" fill="url(#leaf-sage)" />
+                <ellipse cx="90" cy="226" rx="12" ry="7" transform="rotate(15 90 226)" fill="url(#leaf-olive)" />
+
+                <path d="M235,130 Q225,85 242,35" stroke="#7E917D" stroke-width="1.8" fill="none" />
+                <ellipse cx="232" cy="100" rx="13" ry="7.5" transform="rotate(65 232 100)" fill="url(#leaf-olive)" />
+                <ellipse cx="244" cy="72" rx="12" ry="7" transform="rotate(105 244 72)" fill="url(#leaf-sage)" />
+
+                <ellipse cx="165" cy="220" rx="18" ry="10" transform="rotate(-35 165 220)" fill="url(#leaf-sage)" />
+                <ellipse cx="228" cy="152" rx="17" ry="9" transform="rotate(28 228 152)" fill="url(#leaf-sage)" />
+              </g>
+
+              <g fill="#FCF9F2" stroke="#D8CEBC" stroke-width="0.6">
+                <path d="M175,195 Q145,210 120,202" stroke="#8C9D8B" stroke-width="1.2" fill="none" />
+                <circle cx="138" cy="210" r="4.2" />
+                <circle cx="122" cy="202" r="4.5" />
+                <circle cx="130" cy="216" r="3.4" />
+                <circle cx="112" cy="212" r="3.2" />
+
+                <path d="M205,145 Q205,112 192,88" stroke="#8C9D8B" stroke-width="1.2" fill="none" />
+                <circle cx="202" cy="108" r="4" />
+                <circle cx="192" cy="90" r="3.8" />
+                <circle cx="212" cy="94" r="3.4" />
+              </g>
+
+              <g transform="translate(172, 158)">
+                <g fill="url(#hydrangea-blue)">
+                  <circle cx="0" cy="-14" r="10" />
+                  <circle cx="13" cy="-5" r="10" />
+                  <circle cx="9" cy="10" r="10" />
+                  <circle cx="-9" cy="10" r="10" />
+                  <circle cx="-13" cy="-5" r="10" />
+                </g>
+                <g fill="url(#hydrangea-light)" opacity="0.9">
+                  <circle cx="0" cy="0" r="8" />
+                  <circle cx="-24" cy="-4" r="8.5" />
+                  <circle cx="-18" cy="-19" r="8.5" />
+                </g>
+                <circle cx="0" cy="0" r="2.2" fill="#F2EAD8" />
+              </g>
+
+              <g transform="translate(205, 188)">
+                <circle cx="0" cy="0" r="34" fill="url(#rose-cream)" stroke="#E3D4BC" stroke-width="0.8" />
+                <path d="M-26,-10 C-18,-30 16,-32 26,-12 C32,2 22,26 2,28 C-20,28 -30,8 -26,-10 Z" fill="#FAF4E8" stroke="#E2D2B8" stroke-width="0.8" />
+                <path d="M-18,-6 C-12,-20 12,-22 18,-8 C22,4 14,18 0,18 C-14,18 -22,6 -18,-6 Z" fill="#F4E8D4" stroke="#DECBB0" stroke-width="0.8" />
+                <path d="M-10,-4 C-6,-12 8,-12 10,-3 C12,5 6,11 -1,10 C-9,10 -12,2 -10,-4 Z" fill="url(#rose-center)" />
+                <circle cx="0" cy="0" r="4" fill="#D5B88E" opacity="0.85" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- CARD CONTENT -->
+          <div class="card-content">
+            <!-- Oval Botanical Crest -->
+            <div class="crest reveal" style="--delay: 0.1s">
+              <svg viewBox="0 0 80 100" class="crest-svg" aria-hidden="true">
+                <ellipse cx="40" cy="50" rx="34" ry="44" fill="none" stroke="#5B768E" stroke-width="1.2" />
+                <ellipse cx="40" cy="50" rx="30" ry="40" fill="none" stroke="#5B768E" stroke-width="0.8" opacity="0.7" />
+                <g transform="translate(40,50)" stroke="#5B768E" fill="none">
+                  <path d="M0,22 Q-2,0 2,-22" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M0,10 Q-11,4 -13,-4 Q-4,-2 0,6" fill="#5B768E" opacity="0.85" stroke="none" />
+                  <path d="M0,3 Q11,-3 13,-11 Q4,-9 0,-1" fill="#5B768E" opacity="0.85" stroke="none" />
+                  <path d="M1,-6 Q-9,-12 -10,-19 Q-2,-16 1,-9" fill="#5B768E" opacity="0.85" stroke="none" />
+                  <path d="M1,-13 Q8,-17 9,-24 Q3,-21 1,-15" fill="#5B768E" opacity="0.85" stroke="none" />
+                </g>
+              </svg>
+            </div>
+
+            <p class="eyebrow reveal" style="--delay: 0.2s">TAKLIFNOMA</p>
+
+            <h1 class="script-title reveal" style="--delay: 0.3s">
+              Hurmatli Mehmonlar!
+            </h1>
+
+            <div class="script-divider reveal" style="--delay: 0.38s" aria-hidden="true">
+              <span class="line"></span>
+              <span class="ornament">✦</span>
+              <span class="line"></span>
+            </div>
+
+            <p class="lead-message reveal" style="--delay: 0.45s">
+              Sizni farzandlarimizning nikoh to'yi munosabati bilan<br />
+              o'tkaziladigan <strong>nahorgi osh</strong> va <strong>to'y bazmiga</strong><br />
+              taklif etamiz.
+            </p>
+
+            <div class="schedule-grid reveal" style="--delay: 0.56s">
+              <div class="schedule-col">
+                <div class="schedule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="schedule-label">NAHORGI OSH</span>
+                <span class="schedule-value">ertalab</span>
+              </div>
+
+              <div class="schedule-col schedule-date">
+                <span class="date-month">YANVAR</span>
+                <span class="date-day">6</span>
+                <span class="date-caption">SANA</span>
+              </div>
+
+              <div class="schedule-col">
+                <div class="schedule-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="schedule-label">TO'Y BAZMI</span>
+                <span class="schedule-value">soat 13:00</span>
+              </div>
+            </div>
+
+            <div class="venue-block reveal" style="--delay: 0.68s">
+              <p class="venue-name">«VODIY» TO'YXONASI</p>
+              <p class="venue-sub">Manzil: «Vodiy» to'yxonasi</p>
+            </div>
+
+            <div class="sprig-divider reveal" style="--delay: 0.76s" aria-hidden="true">
+              <svg viewBox="0 0 120 24" class="sprig-svg">
+                <line x1="0" y1="12" x2="40" y2="12" stroke="#5B768E" stroke-width="0.8" opacity="0.6" />
+                <path d="M44,12 Q60,12 76,12" stroke="#5B768E" stroke-width="1.1" fill="none" />
+                <path d="M55,12 Q50,5 45,6 Q48,11 55,12" fill="#5B768E" />
+                <path d="M62,12 Q67,19 72,18 Q69,13 62,12" fill="#5B768E" />
+                <path d="M68,12 Q72,6 77,8 Q73,12 68,12" fill="#5B768E" />
+                <line x1="80" y1="12" x2="120" y2="12" stroke="#5B768E" stroke-width="0.8" opacity="0.6" />
+              </svg>
+            </div>
+
+            <div class="host-block reveal" style="--delay: 0.84s">
+              <p class="host-label">Hurmat bilan,</p>
+              <p class="host-name">Mirzaakbarov Axadjon oilasi</p>
+            </div>
+
+            <p class="flip-hint reveal" style="--delay: 0.94s">
+              Orqasini ko'rish uchun bosing ↻
+            </p>
+          </div>
+        </article>
+
+        <!-- BACK FACE: LIVE WEDDING COUNTDOWN -->
+        <article class="invitation-card card-face card-back" aria-label="To'ygacha qolgan vaqt">
+          <div class="paper-texture" aria-hidden="true"></div>
+          <div class="card-inner-frame" aria-hidden="true"></div>
+
+          <div class="card-content back-content">
+            <div class="back-logo-circle">
+              <img src="doves-logo.png" alt="" />
+            </div>
+
+            <p class="eyebrow">BIZNING BAXTLI KUNIMIZ</p>
+            <h2 class="script-title back-script">To'ygacha qoldi</h2>
+
+            <div class="script-divider" aria-hidden="true">
+              <span class="line"></span>
+              <span class="ornament">✦</span>
+              <span class="line"></span>
+            </div>
+
+            <div class="countdown-grid" aria-live="polite">
+              <div class="countdown-box">
+                <span id="cd-days" class="cd-num">00</span>
+                <span class="cd-label">KUN</span>
+              </div>
+              <div class="countdown-box">
+                <span id="cd-hours" class="cd-num">00</span>
+                <span class="cd-label">SOAT</span>
+              </div>
+              <div class="countdown-box">
+                <span id="cd-mins" class="cd-num">00</span>
+                <span class="cd-label">MINUT</span>
+              </div>
+              <div class="countdown-box is-seconds">
+                <span id="cd-secs" class="cd-num">00</span>
+                <span class="cd-label">SEKUND</span>
+              </div>
+            </div>
+
+            <div class="back-meta">
+              <p class="venue-name">6-YANVAR • SOAT 13:00</p>
+              <p class="venue-sub">«Vodiy» to'yxonasi</p>
+            </div>
+
+            <div class="sprig-divider" aria-hidden="true">
+              <svg viewBox="0 0 120 24" class="sprig-svg">
+                <line x1="0" y1="12" x2="40" y2="12" stroke="#5B768E" stroke-width="0.8" opacity="0.6" />
+                <path d="M44,12 Q60,12 76,12" stroke="#5B768E" stroke-width="1.1" fill="none" />
+                <path d="M55,12 Q50,5 45,6 Q48,11 55,12" fill="#5B768E" />
+                <path d="M62,12 Q67,19 72,18 Q69,13 62,12" fill="#5B768E" />
+                <path d="M68,12 Q72,6 77,8 Q73,12 68,12" fill="#5B768E" />
+                <line x1="80" y1="12" x2="120" y2="12" stroke="#5B768E" stroke-width="0.8" opacity="0.6" />
+              </svg>
+            </div>
+
+            <p class="host-name">Mirzaakbarov Axadjon oilasi</p>
+            <p class="flip-hint">Oldini ko'rish uchun bosing ↺</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
